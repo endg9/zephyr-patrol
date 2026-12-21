@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zephyr Patrol — island patrol flight game</title>
+    <meta name="description" content="Zephyr Patrol: an original island-patrol flight game. Fly the Petrel S-2 over the Kelapa Reach: circuits and landings, a ring run through the lagoon, and a supply drop." />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- heads-up display: tapes, compass, pointer, engine strip, mission panel -->
+    <div id="hud" class="hud is-hidden">
+      <canvas id="compass" class="compass" width="680" height="58"></canvas>
+      <div class="panel mission-panel">
+        <div class="mission-kicker">Mission</div>
+        <div class="mission-title" id="mission-title">Circuits and landings</div>
+        <div class="mission-objective" id="mission-objective">Take off, fly one circuit, land back</div>
+        <div class="mission-stats" id="mission-stats"></div>
+      </div>
+      <div class="panel score-panel">
+        <div class="score-value" id="score-value">0</div>
+        <div class="score-label">points</div>
+        <div class="score-best" id="score-best">best 0</div>
+      </div>
+      <canvas id="airspeed" class="tape tape-left" width="112" height="326"></canvas>
+      <canvas id="altitude" class="tape tape-right" width="130" height="326"></canvas>
+      <canvas id="attitude" class="attitude" width="176" height="176"></canvas>
+      <canvas id="pointer" class="pointer" width="190" height="190"></canvas>
+      <div class="pointer-note" id="pointer-note">runway 2.4 nm</div>
+      <div class="engine-strip">
+        <div class="gauge-row">
+          <span class="gauge-name">THR</span>
+          <div class="bar"><div class="bar-fill throttle" id="bar-throttle"></div></div>
+          <span class="gauge-read" id="read-throttle">0%</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-name">RPM</span>
+          <div class="bar"><div class="bar-fill rpm" id="bar-rpm"></div></div>
+          <span class="gauge-read" id="read-rpm">0</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-name">FUEL</span>
+          <div class="bar"><div class="bar-fill fuel" id="bar-fuel"></div></div>
+          <span class="gauge-read" id="read-fuel">100%</span>
+        </div>
+        <div class="lamps">
+          <span class="lamp" id="lamp-gear">GEAR</span>
+          <span class="lamp" id="lamp-flaps">FLAPS</span>
+          <span class="lamp" id="lamp-brake">BRAKE</span>
+          <span class="lamp warn" id="lamp-stall">STALL</span>
+          <span class="lamp warn" id="lamp-overspeed">OVERSPEED</span>
+          <span class="lamp warn" id="lamp-fuel">LOW FUEL</span>
+          <span class="lamp warn" id="lamp-damage">DAMAGE</span>
+        </div>
+      </div>
+      <div class="reticle"></div>
+      <div class="banner" id="banner"></div>
+      <div class="control-hint">W/S throttle · A/D roll · ↑/↓ pitch · Q/E rudder · G gear · F flaps · B brakes · C camera · M mouse stick · P pause</div>
+    </div>
+
+    <div id="menu" class="screen">
+      <div class="menu-card">
+        <h1>Zephyr Patrol</h1>
+        <p class="tagline">
+          Island patrol flying over the Kelapa Reach in the Petrel S-2, a single-engine taildragger you
+          fly from Nipa Bay airstrip. Three sorties, one aeroplane, no autopilot.
+        </p>
+        <div class="mission-grid">
+          <button class="mission-button" data-mission="circuit">
+            <span class="mission-name">Circuits &amp; landings</span>
+            <span class="mission-text">Take off on 27, fly a left-hand circuit, greaser the touchdown. Points for a smooth, centred landing.</span>
+          </button>
+          <button class="mission-button" data-mission="rings">
+            <span class="mission-name">Lagoon ring run</span>
+            <span class="mission-text">Eight marker rings over the lagoon and the ridge. Thread them all before the fuel runs down.</span>
+          </button>
+          <button class="mission-button" data-mission="drop">
+            <span class="mission-name">Supply drop</span>
+            <span class="mission-text">Fly the crate out to the stranded survey camp at Telaga Point and put it inside the drop square.</span>
+          </button>
+          <button class="mission-button" data-mission="free">
+            <span class="mission-name">Free flight</span>
+            <span class="mission-text">No objective. Get a feel for the aeroplane, the coast and the airstrip.</span>
+          </button>
+        </div>
+        <div class="keys">
+          <div><b>W / S</b> throttle</div>
+          <div><b>A / D</b> roll</div>
+          <div><b>↑ / ↓</b> pitch</div>
+          <div><b>Q / E</b> rudder</div>
+          <div><b>G</b> gear · <b>F</b> flaps · <b>B</b> wheel brakes</div>
+          <div><b>C</b> camera · <b>M</b> mouse stick · <b>P</b> pause</div>
+          <div><b>X</b> release cargo · <b>R</b> restart sortie</div>
+        </div>
+        <p class="menu-foot">Best score so far: <span id="menu-best">0</span> · start on the runway, take-off speed 65 kt</p>
+      </div>
+    </div>
+
+    <div id="pause" class="screen is-hidden">
+      <div class="menu-card narrow">
+        <h2>Paused</h2>
+        <p class="tagline">The engine is idling. Press <b>P</b> to fly on.</p>
+        <button class="mission-button" id="resume-button"><span class="mission-name">Resume</span></button>
+        <button class="mission-button" id="menu-button"><span class="mission-name">Back to the hangar</span></button>
+      </div>
+    </div>
+
+    <div id="results" class="screen is-hidden">
+      <div class="menu-card narrow">
+        <div class="results-kicker" id="results-kicker">Sortie complete</div>
+        <h2 id="results-title">Landing</h2>
+        <ul class="results-list" id="results-list"></ul>
+        <div class="results-score"><span id="results-score">0</span> points</div>
+        <button class="mission-button" id="again-button"><span class="mission-name">Fly it again</span></button>
+        <button class="mission-button" id="results-menu-button"><span class="mission-name">Back to the hangar</span></button>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

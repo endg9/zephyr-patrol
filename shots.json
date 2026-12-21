@@ -1,0 +1,6 @@
+[
+  { "name": "approach.jpg", "query": "?shot=approach&seed=1", "note": "cover: final approach to runway 27, gear down, flaps full" },
+  { "name": "drop.jpg", "query": "?shot=drop&seed=1", "note": "supply run: crate away over the Telaga Point camp" },
+  { "name": "rings.jpg", "query": "?shot=rings&seed=1", "note": "ring run: lining up gate 3 over Karang lagoon" },
+  { "name": "takeoff.jpg", "query": "?shot=takeoff&seed=1", "note": "training circuit: rotate at 65 kt, runway 27" }
+]
