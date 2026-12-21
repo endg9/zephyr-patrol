@@ -1,5 +1,10 @@
 # Zephyr Patrol
 
+[![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/endg9/zephyr-patrol/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/endg9/zephyr-patrol/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+
+An entry in the [make.fun best flight game bounty](https://make.fun/bounty/best-flight-game-20261220-1200).
 An original, offline flight game for the desktop browser. You fly the **Petrel S-2**, a
 high-wing taildragger, out of a grass-and-apron strip on Nipa, the largest island of the
 **Kelapa Reach** — a small archipelago of olive hills, lagoon mouths and coral cays with its own
